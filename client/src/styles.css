@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(22, 163, 74, 0.22), transparent 30rem),
+    radial-gradient(circle at top right, rgba(37, 99, 235, 0.18), transparent 28rem),
+    linear-gradient(135deg, #f8fafc 0%, #eef7f4 45%, #fff7ed 100%);
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at top left, rgba(22, 163, 74, 0.2), transparent 30rem),
+    radial-gradient(circle at top right, rgba(37, 99, 235, 0.18), transparent 28rem),
+    linear-gradient(135deg, #07110d 0%, #0f172a 48%, #1c1208 100%);
+}
+
+.glass {
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px);
+}
+
+.dark .glass {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.68);
+}
+
+.input {
+  @apply w-full rounded-lg border border-slate-200 bg-white/80 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-trust focus:ring-2 focus:ring-blue-500/20 dark:border-white/10 dark:bg-slate-950/60 dark:text-white;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-primary {
+  @apply btn bg-gradient-to-r from-forest to-trust text-white shadow-glow hover:brightness-105;
+}
+
+.btn-ghost {
+  @apply btn border border-slate-200 bg-white/60 text-slate-700 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10;
+}
